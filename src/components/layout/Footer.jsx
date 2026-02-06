@@ -22,7 +22,10 @@ const Footer = () => {
                     href="https://facebook.com/SummitLodgeBigBear" 
                     className="footer-social-link"
                     target='_blank'
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
+                    aria-label="Visit our Facebook page"
+                    data-umami-event="facebook-button-click"
+                    data-umami-event-location="website-bottom"
                   >
                     <i className="fab fa-facebook-f"></i>
                   </a>
@@ -30,18 +33,30 @@ const Footer = () => {
                     href="https://www.instagram.com/summitlodgebigbear?igsh=ZjIwdmFjNmZ0YTVk" 
                     className="footer-social-link"
                     target='_blank'
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
+                    aria-label="Visit our Instagram page"
+                    data-umami-event="instagram-button-click"
+                    data-umami-event-location="website-bottom"
                   >
                     <i className="fab fa-instagram"></i>
                   </a>
                 </div>
                 <div className="footer-buttons">
-                  <Link to="/contact" className="footer-btn" onClick={() => window.scrollTo(0, 0)}>Contact Us</Link>
+                  <Link 
+                    to="/contact" 
+                    className="footer-btn" 
+                    onClick={() => window.scrollTo(0, 0)}
+                  >
+                    Contact Us
+                  </Link>
                   <a 
                     href='https://bearadise.com/property/summit-lodge'
                     className="footer-btn book-btn"
                     target='_blank'
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
+                    aria-label="Check Availability"
+                    data-umami-event="check-availability-button-click"
+                    data-umami-event-location="website-bottom"
                   >
                     Check Availability
                   </a>

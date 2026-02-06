@@ -50,7 +50,10 @@ const Header = () => {
                   href="https://facebook.com/SummitLodgeBigBear"
                   className="navbar-social-link"
                   target='_blank'
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
+                  aria-label="Visit our Facebook page"
+                  data-umami-event="facebook-button-click"
+                  data-umami-event-location="website-top"
                 >
                   <i className="fab fa-facebook-f"></i>
                 </a>
@@ -58,7 +61,10 @@ const Header = () => {
                   href="https://www.instagram.com/summitlodgebigbear?igsh=ZjIwdmFjNmZ0YTVk" 
                   className="navbar-social-link"
                   target='_blank'
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
+                  aria-label="Visit our Instagram page"
+                  data-umami-event="instagram-button-click"
+                  data-umami-event-location="website-top"
                 >
                   <i className="fab fa-instagram"></i>
                 </a>
@@ -66,7 +72,7 @@ const Header = () => {
                   href="https://youtube.com" 
                   className="navbar-social-link"
                   target='_blank'
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
                   <i className="fab fa-youtube"></i>
                 </a> */}
@@ -75,7 +81,10 @@ const Header = () => {
                 href='https://bearadise.com/property/summit-lodge'
                 className="navbar-book-btn"
                 target='_blank'
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label="Check Availability"
+                data-umami-event="check-availability-button-click"
+                data-umami-event-location="website-top"
               >
                 Check Availability
               </a>
@@ -93,7 +102,10 @@ const Header = () => {
                   <a 
                     href='https://www.bigbear.com/dining-nightlife/'
                     target='_blank'
-                    rel='noreferrer'
+                    rel='noopener noreferrer'
+                    aria-label="Check out local dining and nightlife!"
+                    data-umami-event="local-dining-nightlife-button-click"
+                    data-umami-event-location="website-top-dropdown"
                   >
                     Local Dining & Nightlife
                   </a>
@@ -105,7 +117,10 @@ const Header = () => {
                 <a 
                   href='https://www.bigbear.com/dining-nightlife/'
                   target='_blank'
-                  rel='noreferrer'
+                  rel='noopener noreferrer'
+                  aria-label="Check out local dining and nightlife!"
+                  data-umami-event="local-dining-nightlife-button-click"
+                  data-umami-event-location="website-top-nav-bar"
                 >
                   Local Dining & Nightlife
                 </a>
