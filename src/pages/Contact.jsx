@@ -6,14 +6,24 @@ import FeaturedBanner from '../components/common/FeaturedBanner';
 
 const website = window.location.hostname;
 
+const emptyForm = {
+  name: '',
+  email: '',
+  phone: '',
+  message: '',
+  website,
+};
+
+// Digits plus the usual phone punctuation, with 10-15 digits (US numbers and
+// international numbers with a country code)
+const isValidPhone = (phone) => {
+  const digits = phone.replace(/\D/g, '');
+  return /^[+()\-.\s\d]+$/.test(phone) && digits.length >= 10 && digits.length <= 15;
+};
+
 function Contact() {
 
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-    website,
-  });
+  const [formData, setFormData] = useState(emptyForm);
   
   const [formStatus, setFormStatus] = useState({
     submitted: false,
@@ -32,7 +42,7 @@ function Contact() {
     e.preventDefault();
     
     // Form validation
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name || !formData.email || !formData.phone.trim() || !formData.message) {
       setFormStatus({
         submitted: false,
         error: 'Please fill out all fields'
@@ -49,19 +59,29 @@ function Contact() {
       });
       return;
     }
-    
+
+    // Phone validation
+    if (!isValidPhone(formData.phone.trim())) {
+      setFormStatus({
+        submitted: false,
+        error: 'Please enter a valid phone number, including the area code'
+      });
+      return;
+    }
+
     try {
-      // Send email via backend
-      const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/send-email`, formData);
+      // Send email via backend. The phone number is sent as its own field and
+      // also written at the top of the message, so it reaches the inbox even
+      // if the backend only forwards name, email and message.
+      const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/send-email`, {
+        ...formData,
+        phone: formData.phone.trim(),
+        message: `Phone: ${formData.phone.trim()}\n\n${formData.message}`
+      });
       console.log('Form submitted:', response.data);
 
       // Reset form and show success message
-      setFormData({
-        name: '',
-        email: '',
-        message: '',
-        website,
-      });
+      setFormData(emptyForm);
       
       setFormStatus({
         submitted: true,
@@ -139,6 +159,21 @@ function Contact() {
                       />
                     </div>
                     
+                    <div className="form-group">
+                      <label htmlFor="phone">Phone Number</label>
+                      <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        placeholder="(555) 123-4567"
+                        autoComplete="tel"
+                        inputMode="tel"
+                        required
+                      />
+                    </div>
+
                     <div className="form-group">
                       <label htmlFor="message">Message</label>
                       <textarea
