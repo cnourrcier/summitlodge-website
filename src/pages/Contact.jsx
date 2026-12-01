@@ -70,13 +70,11 @@ function Contact() {
     }
 
     try {
-      // Send email via backend. The phone number is sent as its own field and
-      // also written at the top of the message, so it reaches the inbox even
-      // if the backend only forwards name, email and message.
+      // Send email via backend. The server adds the phone number to the email
+      // as its own "Phone:" line.
       const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/send-email`, {
         ...formData,
         phone: formData.phone.trim(),
-        message: `Phone: ${formData.phone.trim()}\n\n${formData.message}`
       });
       console.log('Form submitted:', response.data);
 
